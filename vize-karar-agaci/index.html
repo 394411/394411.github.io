@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vize Haftası Ek Ders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a reference aid attached to a petition, sober and exact
+   IDEA the decision tree an SGDB officer pins above the desk, where every box opens its legal basis
+   PICTURE the tree itself, the faculty's error hanging off it as a red band, the selected box lit
+   COLOUR white ground, black ink, green for clear rule, amber for literal reading, red for the faculty's error
+   TYPE Space Grotesk for titles, Inter for text
+   LAYOUT tree left, sticky note right on a laptop; tree then note on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1110);--ink:light-dark(#111312,#eceeed);--mute:light-dark(#5c6461,#a3aba8);--line:light-dark(#cfd5d2,#343a38);--panel:light-dark(#f5f7f6,#171a19);--ok:light-dark(#178a4c,#4cd38a);--warn:light-dark(#b07a00,#f0b632);--crit:light-dark(#c23b3b,#ff7b7b);--c:var(--ink)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:6px 0 10px}
+p{margin:0 0 12px}
+ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:6px}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:76ch}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.ok{--c:var(--ok)}.warn{--c:var(--warn)}.crit{--c:var(--crit)}
+.n{display:block;width:100%;text-align:center;font:inherit;color:var(--ink);background:var(--bg);border:1.25px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;position:relative;min-height:44px}
+.n b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.n small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.n.tint{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.n.tint small{color:var(--ink)}
+.n.dec{border:1.5px dashed var(--ink)}
+.n:hover{border-color:var(--ink)}
+.n:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.n[aria-pressed=true]{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent);border-color:var(--c)}
+.q{max-width:400px;margin:0 auto 26px}
+.q::before,.eh::before{content:"";position:absolute;left:50%;top:100%;height:13px;border-left:1.5px solid var(--line)}
+.cols,.errs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1.5px solid var(--line);padding-top:13px}
+.errs{grid-template-columns:repeat(3,minmax(0,1fr));border-color:var(--crit)}
+.col{display:flex;flex-direction:column;gap:14px}
+.col .n+.n::before{content:"";position:absolute;left:50%;bottom:100%;height:14px;border-left:1.5px solid var(--line)}
+.yes{font-size:13px;color:var(--mute);text-align:center;margin:-6px 0 -6px}
+.errband{margin-top:22px;border:2px solid var(--crit);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--crit) 5%,var(--bg))}
+.eh{max-width:440px;margin:0 auto 26px}
+.eh.n{--c:var(--crit)}
+.fix{margin-top:16px;--c:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);vertical-align:-2px;margin-right:6px}
+.note{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:18px 20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1.5px solid var(--c);white-space:nowrap}
+.ref{font-size:14px;color:var(--mute);margin-top:4px}
+.scroll{overflow-x:auto;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;border-bottom:1.5px solid var(--ink)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{font-size:13px;color:var(--mute);margin-top:18px}
+footer a{color:inherit}
+@media(min-width:901px){.note{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto}}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols,.errs{grid-template-columns:minmax(0,1fr);border-top:0;padding-top:0;gap:26px}.q::before,.eh::before{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Vize haftasında ek ders karar ağacı</h1>
+<p class="lead">Vize haftasında ek dersin dayanağı, derslerin o hafta fiilen yapılıp yapılmadığına bağlıdır. Yeşil dal Esaslardaki açık bir hükme dayanır, sarı dal üniversitede ayrı bir ek ders yönergesi bulunmadığından Esasların lafzına göre işler. Kırmızı bant, 30.11.2026 tarihli dilekçede gösterilen fakülte uygulamasının ağaçtan nerede ve hangi sonuçlarla saptığını gösterir. Her kutuya tıklandığında açıklaması yanda açılır.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap main">
+<div>
+<button class="n q" data-id="q" aria-pressed="true"><b>Vize haftasında dersler fiilen yapıldı mı?</b></button>
+<div class="cols">
+<div class="col">
+<button class="n" data-id="a1" aria-pressed="false"><b>Evet, ders yapıldı</b><small>Vize ders dışında ayrı saatte</small></button>
+<button class="n" data-id="a2" aria-pressed="false"><b>Teorik + vize yükü</b><small>Vize yükü haftaya eklenir</small></button>
+<button class="n tint ok" data-id="a3" aria-pressed="false"><b>Ek ders ödenir</b><small>Açık hüküm, Esaslar 2/b-4</small></button>
+</div>
+<div class="col">
+<button class="n" data-id="c1" aria-pressed="false"><b>Hayır, ders yapılmadı</b><small>7. hafta ara sınav haftası</small></button>
+<button class="n" data-id="c2" aria-pressed="false"><b>Yalnız vize yükü</b><small>Yapılmayan teorik saat sayılmaz</small></button>
+<button class="n tint warn" data-id="c3" aria-pressed="false"><b>Lafza dayalı yorum</b><small>Esaslar 1/a ve 2. madde</small></button>
+<button class="n dec" data-id="c5" aria-pressed="false"><b>Vize yükü 7. haftaya işlendi mi?</b><small>Programda hafta ve UBYS eşleştirmesi</small></button>
+<p class="yes">Evet, doğru uygulama</p>
+<button class="n tint ok" data-id="c4" aria-pressed="false"><b>Vize yükü zorunlu yükü doldurur</b><small>Diğer birimlerdeki dersler ek ders olur</small></button>
+</div>
+</div>
+
+<div class="errband">
+<button class="n eh tint" data-id="eh" aria-pressed="false"><b>Hayır, fakültenin uygulaması</b><small>7. hafta programda yok, UBYS'de hafta sekmesi yok</small></button>
+<div class="errs">
+<div class="col">
+<button class="n" data-id="e1a" aria-pressed="false"><b>7. hafta programda yok</b><small>Vize hiçbir haftaya bağlanmaz</small></button>
+<button class="n" data-id="e1b" aria-pressed="false"><b>Sistem 10 saati yine arar</b><small>Yük başka birimin dersiyle dolar</small></button>
+<button class="n tint crit" data-id="e1c" aria-pressed="false"><b>Diğer birimdeki ek ders kaybolur</b><small>Örnek, 6 saatlik ders ödenmez</small></button>
+</div>
+<div class="col">
+<button class="n" data-id="e2a" aria-pressed="false"><b>Hafta var, eşleştirme yok</b><small>Vize yükü hesaba girmez</small></button>
+<button class="n" data-id="e2b" aria-pressed="false"><b>Vize yükünden yoksun kalınır</b><small>Esaslar 2/b-4 uygulanmaz</small></button>
+<button class="n tint crit" data-id="e2c" aria-pressed="false"><b>Hak kaybı</b><small>Örnek, 3 ders × 3 saat = 9 saat</small></button>
+</div>
+<div class="col">
+<button class="n" data-id="e3a" aria-pressed="false"><b>Vize başka haftaya işlenir</b><small>Sınavın yapılmadığı hafta</small></button>
+<button class="n" data-id="e3b" aria-pressed="false"><b>O haftanın yükü şişer</b><small>10 saati aşan kısım ödenmez</small></button>
+<button class="n tint crit" data-id="e3c" aria-pressed="false"><b>Fazla ödeme riski</b><small>Esaslar 3/b, 5018 sayılı Kanun</small></button>
+</div>
+</div>
+<button class="n tint fix" data-id="fix" aria-pressed="false"><b>Düzeltme, dört işlem ve UBYS sekmesi</b><small>Dilekçede istenen</small></button>
+</div>
+<div class="legend"><span class="ok"><i></i>Açık hüküm ve doğru uygulama</span><span class="warn"><i></i>Lafza dayalı yorum</span><span class="crit"><i></i>Fakültenin hatası</span></div>
+</div>
+<aside class="note" id="note" aria-live="polite"></aside>
+</div>
+
+<div class="wrap">
+<details><summary>Ağaçta anılan bütün hükümler</summary>
+<p class="ref">Esaslar, YÖK Genel Kurulunun 16/09/2005 tarihli toplantısında kabul edilen "Ders Yükü Tespiti ve Ek Ders Ücreti Ödemelerinde Uyulacak Esaslar"dır. Metin 21/11/2005 tarihli YÖK yazısı ile 06/04/2014 ve 24/06/2021 tarihli Yürütme Kurulu kararlarıyla değişmiştir.</p>
+<div class="scroll"><table><thead><tr><th>Hüküm</th><th>Düzenlediği konu</th></tr></thead><tbody id="huk"></tbody></table></div>
+</details>
+<footer>Kaynaklar. <a href="https://strateji.afsu.edu.tr/wp-content/uploads/sites/8/2023/06/Ders-Yuku-Tespiti-ve-Ek-Ders-Ucreti-Odemelerinde-Uyulacak-Esaslar.pdf">Esasların değişiklikleri işlenmiş metni</a>, <a href="https://cdn.munzur.edu.tr/strateji/ek-ders-sinav-ucretleri-esas-ve-usulleri.pdf">YÖK'ün 29.09.2005 tarihli gönderme yazısı</a>, <a href="https://sabe.odu.edu.tr/files/other/MEVZUAT/Ek_Ders_yardimci_kaynak.pdf">ek ders gösterge tablosu</a> ve İktisadi ve İdari Bilimler Fakültesi Dekanlığına sunulan 30.11.2026 tarihli, 104.04-2600063348 sayılı dilekçe. İzmir Bakırçay Üniversitesinde ayrı bir ek ders yönergesi bulunmadığından sarı daldaki sonuç doğrudan Esasların lafzına dayanır.</footer>
+</div>
+</main>
+
+<script>
+{
+const CIZ=`<div class="scroll"><table><thead><tr><th>Derse kayıtlı öğrenci</th><th class="num">Ara sınav yükü</th></tr></thead><tbody><tr><td>1-50</td><td class="num">1 saat</td></tr><tr><td>51-100</td><td class="num">2 saat</td></tr><tr><td>101-150</td><td class="num">3 saat</td></tr><tr><td>151-200</td><td class="num">4 saat</td></tr><tr><td>201 ve daha fazla</td><td class="num">5 saat</td></tr></tbody></table></div>`;
+const GOS=`<div class="scroll"><table><thead><tr><th>Unvan</th><th class="num">Ek ders göstergesi</th></tr></thead><tbody><tr><td>Profesör</td><td class="num">300</td></tr><tr><td>Doçent</td><td class="num">250</td></tr><tr><td>Dr. Öğr. Üyesi</td><td class="num">200</td></tr><tr><td>Öğretim görevlisi</td><td class="num">160</td></tr></tbody></table></div>`;
+const YUK=`<div class="scroll"><table><thead><tr><th>Görev</th><th class="num">Ders yükü</th><th>Vize yükü yükü doldurduğunda</th></tr></thead><tbody><tr><td>Öğretim üyesi</td><td class="num">10 saat</td><td>Diğer birimlerdeki dersin tamamı ek ders</td></tr><tr><td>Öğretim görevlisi</td><td class="num">12 saat</td><td>Kalan yük diğer derslerle tamamlanır</td></tr><tr><td>Bölüm başkanı, yardımcılar</td><td class="num">5 saat</td><td>Vize yükünün 5 saati aşan kısmı da ek ders</td></tr><tr><td>Rektör, dekan, müdür</td><td class="num">Aranmaz</td><td>Vize yükü en çok 10 saate kadar ek ders</td></tr></tbody></table></div>`;
+const N={
+q:["","Başlangıç","Vize haftasında dersler fiilen yapıldı mı?",`<p>Esaslar vize haftasını ayrıca düzenlemez. 2/b-4 maddesi ara sınav yükünün sınav haftasının ders yüküne "aynen eklen"mesini öngörerek derslerin o hafta da sürdüğünü ve sınavın ders dışında ayrı bir görev olarak yapıldığını varsayar.</p><p>Üniversitede bu boşluğu dolduran ayrı bir ek ders yönergesi bulunmadığından belirleyici ölçüt, Esasların ve 2914 sayılı Kanunun aradığı fiilen yapılma şartıdır. Dersler işlendiyse açık hüküm uygulanır, işlenmediyse sonuç Esasların lafzına dayanan yorumla belirlenir. Her iki dalda da vize yükünün sınavın yapıldığı haftaya işlenmesi zorunludur.</p>`,"2914 sayılı Kanun md. 11, Esaslar md. 1/a, 2 ve 2/b-4"],
+a1:["","Yeşil dal","Evet, ders yapıldı",`<p>Dersler haftalık programa uygun biçimde işlenir ve vize ders saatleri dışında ayrı bir zamanda yapılır. Bu, Esasların ara sınav haftası için varsaydığı olağan durumdur ve teorik dersler fiilen yapılma şartını karşılar.</p>`,"Esaslar md. 1/a ve 2/b-4"],
+a2:["","Yeşil dal","Teorik + vize yükü",`<p>Teorik derslerin her saati bir ders yüküne eşittir. Ara sınav yükü öğrenci sayısına göre aşağıdaki çizelgeden bulunur ve yalnızca sınavın yapıldığı haftanın yüküne eklenir. Bir dersin ara sınavı için haftada 5 saati aşamaz, dönem içinde en çok dört ara sınav hesaba girer.</p>${CIZ}<p>Ara sınav yükü, tez danışmanlığı (öğrenci başına 1 saat) ve bitirme projesi (2 saat) ile birlikte "diğer faaliyetler" grubunda yer alır. Bu grubun haftalık en çok 10 saati dikkate alınır, aşan kısım ne yükü doldurur ne de ücrete dönüşür.</p>`,"Esaslar md. 2/a, 2/b-2, 2/b-3, 2/b-4, 3/a ve 3/b"],
+a3:["ok","Açık hüküm","Ek ders ödenir",`<p>Teorik ders saatleri ile dikkate alınan diğer faaliyetler önce maaş karşılığı ders yükünü doldurur. Yük öğretim üyelerinde 10, öğretim görevlilerinde 12 saattir, bölüm başkanı ve yardımcılarda bunun yarısıdır, rektör, dekan ve müdürlerde aranmaz. Yükü aşan kısım ek ders olarak ödenir ve normal öğretimde haftada 20 saati geçemez. Esasların 5. maddesi uyarınca önce normal öğretimdeki, ardından ikinci öğretimdeki dersler ve faaliyetler hesaba girer.</p><p>Saat ücreti unvan göstergesinin memur aylık katsayısıyla çarpımıdır. Ara sınav ve tez danışmanlığı saatlerine yüzde 60 zam uygulanmaz.</p>${GOS}`,"Esaslar md. 1/a, 1/c, 3/a, 3/h ve 5, 2914 sayılı Kanun md. 11"],
+c1:["","Sarı dal","Hayır, ders yapılmadı",`<p>Fakültede akademik takvimde ara sınav haftası olarak belirlenen 7. haftada olağan dersler yapılmaz. Vize dersin programdaki kendi saatinde yapılsa da öğretim elemanının yürüttüğü faaliyet ders değil sınavdır. Üniversitede bu durumu ayrıca düzenleyen bir yönerge bulunmadığından aynı saat hem teorik ders hem ara sınav olarak iki kez sayılmaz.</p>`,"Esaslar md. 1/a, 2 ve 2/b-4"],
+c2:["","Sarı dal","Yalnız vize yükü",`<p>2914 sayılı Kanunun 11. maddesi ile Esasların 1/a maddesi ek dersi programda yer alıp fiilen yapılan faaliyete, 2. maddesi ise ders yükü denkliklerini bilfiil ve bizzat yapılan faaliyete bağlar. Yapılmayan teorik ders saatleri bu şartı karşılamadığından hesaba girmez. Esasların 3/g maddesi de yapılamayan dersin ancak telafi edildiği haftada ödenmesini öngörerek bu sonucu dolaylı olarak teyit eder.</p><p>Hesapta ara sınav yükü ile tez danışmanlığı ve bitirme projesi kalır ve bunların en çok 10 saati dikkate alınır. Vizeler ders saatlerinin yalnızca bir kısmını kaplar ve kalan saatlerde ders işlenirse, işlenen saatler teorik ders olarak hesaba girer.</p>${CIZ}`,"2914 sayılı Kanun md. 11, Esaslar md. 1/a, 2, 3/a ve 3/g"],
+c3:["warn","Lafza dayalı yorum","Lafza dayalı yorum",`<p>Bu dalın sonucu ders yapılmayan sınav haftasını doğrudan düzenleyen bir hükme değil, Esasların fiilen ve bizzat yapılma şartının lafzına dayanır. Üniversitede ayrı bir ek ders yönergesi bulunmadığından bu boşluğu dolduracak başka bir düzenleme yoktur ve lafız doğrudan uygulanır.</p><p>Yorum, vize yükünün hesaba girmesini ortadan kaldırmaz. Teorik dersler düşse bile 2/b-4 maddesinin tanıdığı ara sınav yükü sınavın yapıldığı haftaya, yani 7. haftaya işlenmelidir.</p>`,"Esaslar md. 1/a, 2 ve 2/b-4"],
+c5:["","Kontrol","Vize yükü 7. haftaya işlendi mi?",`<p>Vize yükünün hesaba girebilmesi için iki koşul gerekir. Birincisi, 7. hafta ek ders hesaplamasına esas haftalık ders programında ayrı bir hafta olarak tanımlanmalıdır. İkincisi, UBYS'de Sınav Programları modülüne girilen ara sınavlar bu haftayla eşleştirilmelidir.</p><p>Esasların 1/a maddesi ek ders ücretine konu faaliyetin haftalık programda yer almasını, 3/b maddesi de ara sınav ödemesinin yalnızca sınavın yapıldığı hafta için yapılmasını şart koştuğundan, 7. hafta programda tanımlanmadıkça ara sınav yükünün bağlanacağı bir hafta bulunmaz. Fakültenin uygulaması bu adımda ağaçtan ayrılır.</p>`,"Esaslar md. 1/a, 2/b-4 ve 3/b"],
+c4:["ok","Doğru uygulama","Vize yükü zorunlu yükü doldurur",`<p>Vize yükü 7. haftaya işlendiğinde fakülte haftasının zorunlu yükü bu yükle karşılanır. Öğretim üyesinin aynı hafta üniversitenin diğer birimlerinde verdiği ve fiilen yapılan dersler ise zorunlu yükü doldurmak için kullanılmaz, tamamı ek ders olarak ödenir.</p>${YUK}<p>Vize yükünün 10 saati aşan kısmı Esasların 3/a maddesi uyarınca dikkate alınmaz, dikkate alınan saatler ise 3/h maddesi uyarınca zamsız ödenir.</p>`,"Esaslar md. 2/b-4, 3/a, 3/h ve 5"],
+eh:["crit","Fakültenin hatası","Hayır, fakültenin uygulaması",`<p>Fakültede 2026-2027 Güz Yarıyılı ek ders hesaplamalarına esas alınan haftalık ders programlarında 7. hafta yer almaz. UBYS Sınav Programları modülünde de, bu sistemi kullanan başka üniversitelerde bulunduğu halde, ara sınavın akademik takvimin hangi haftasıyla ilişkilendirileceğini belirleyen sekme hiç bulunmaz.</p><p>Bu iki eksiklik ara sınav yükünün sınavın yapıldığı haftaya bağlanmasını engeller ve sorun, ayrıntıları alttaki üç yoldan biriyle ödeme farkı doğurur.</p>`,"Dilekçe, Esaslar md. 1/a, 2/b-4 ve 3/b"],
+e1a:["crit","Fakültenin hatası, birinci yol","7. hafta programda yok",`<p>Sorunun en ağır biçimi, 7. haftanın fakülte ders programına hiç eklenmemesi ve UBYS'de ara sınavların bu haftayla eşleştirilmesinin hiç yapılmamasıdır. Bu durumda ara sınavlar hiçbir haftaya bağlanmaz.</p>`,"Dilekçe, Esaslar md. 1/a ve 2/b-4"],
+e1b:["crit","Fakültenin hatası, birinci yol","Sistem 10 saati yine arar",`<p>Sistem haftalık zorunlu ders yükünü fakülte programına ders eklenip eklenmemesinden bağımsız olarak belirler ve öğretim üyeleri için 10 saatlik zorunlu yük 7. haftada da aynen uygulanır. Fakültedeki olağan dersler yapılmadığından ve ara sınavlar sisteme bağlanamadığından sistem bu yükü üniversitenin diğer birimlerinde aynı hafta verilen derslerle tamamlar.</p>`,"Dilekçe, Esaslar md. 1/a ve 5"],
+e1c:["crit","Fakültenin hatası, birinci yol","Diğer birimdeki ek ders kaybolur",`<p>Ara sınav yükü zorunlu yükü karşıladığında başka bir birimde aynı hafta verilen 6 saatlik ders tümüyle ek ders olarak ödenir. Fakülte haftası tanımlanmadığında ise bu 6 saatin tamamı zorunlu yükün tamamlanmasında kullanılır ve ek ders ücretine hiç yansımaz.</p><p>Böylece fakülteye özgü bir programlama eksikliği, öğretim elemanlarının diğer birimlerde sorunsuz işleyen ek ders haklarını da aşındırır.</p>`,"Dilekçe"],
+e2a:["crit","Fakültenin hatası, ikinci yol","Hafta var, eşleştirme yok",`<p>7. hafta ders programına eklense bile UBYS'de eşleştirme yapılamadığı sürece ara sınav yükü hesaplamaya hiç girmeyebilir.</p>`,"Dilekçe"],
+e2b:["crit","Fakültenin hatası, ikinci yol","Vize yükünden yoksun kalınır",`<p>Ara sınav yükü hesaplamaya girmediğinde öğretim elemanı Esasların 2/b-4 maddesinin tanıdığı yükten bütünüyle yoksun kalır.</p>${CIZ}`,"Esaslar md. 2/b-4"],
+e2c:["crit","Fakültenin hatası, ikinci yol","Hak kaybı",`<p>Derse kayıtlı öğrenci sayısı 101-150 arasında olan üç ders yürüten bir öğretim üyesi için bu kayıp, ara sınav haftasında 3 × 3 = 9 saatlik ders yüküne karşılık gelir.</p>`,"Dilekçe, Esaslar md. 2/b-4"],
+e3a:["crit","Fakültenin hatası, üçüncü yol","Vize başka haftaya işlenir",`<p>Eşleştirme yapılamadığında ara sınav yükü sınavın yapılmadığı bir haftaya da işlenebilir.</p>`,"Dilekçe"],
+e3b:["crit","Fakültenin hatası, üçüncü yol","O haftanın yükü şişer",`<p>Yükün işlendiği hafta yapay biçimde artar. Teorik dersler dışındaki faaliyetlerin haftalık 10 saatlik sınırını aşan kısım Esasların 3/a maddesi uyarınca ödenmez ve öğretim elemanı yine hak kaybına uğrar. Sınırın aşılmadığı durumlarda ise faaliyetin fiilen yapılmadığı bir hafta için ödeme yapılmış olur.</p>`,"Dilekçe, Esaslar md. 3/a"],
+e3c:["crit","Fakültenin hatası, üçüncü yol","Fazla ödeme riski",`<p>Esasların 3/b maddesi ara sınav ödemesini yalnızca sınavın yapıldığı haftayla sınırladığından başka bir haftaya yapılan ödeme mevzuata aykırı fazla ödeme niteliği kazanır. Esaslar da 2914 sayılı Kanunun 11. maddesinin son fıkrasına atıfla fazla ödemeye yol açılmamasını şart koşar.</p><p>Bu nitelikteki ödemeler denetimlerde kamu zararı olarak saptanabilir. Bu durumda tutarın ilgili öğretim elemanlarından geri istenmesi ile ödeme belgelerini düzenleyen ve onaylayan görevlilerin 5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu kapsamındaki sorumluluğu gündeme gelebilir. Sorunun her dönem yinelenmesi riski bütün öğretim elemanlarına yayar.</p>`,"Esaslar md. 3/b ve 3/g, 2914 sayılı Kanun md. 11 son fıkra, 5018 sayılı Kanun"],
+fix:["ok","Düzeltme","Dört işlem ve UBYS sekmesi",`<p>Doğru ödemenin yapılabilmesi dört işlemi gerektirir. Birincisi, akademik takvimde ara sınav haftası olarak belirlenen 7. hafta, ek ders hesaplamasına esas haftalık ders programına ayrı bir hafta olarak eklenmelidir. İkincisi, her öğretim elemanının yürüttüğü derslerin ara sınavları, öğrenci sayısına göre belirlenen saat karşılığıyla ve ders başına beş saatlik üst sınır gözetilerek bu haftanın ders yüküne işlenmelidir.</p><p>Üçüncüsü, yükün tamamlanmasında ve ek ders hesabında Esasların 3/a maddesi uyarınca teorik dersler dışındaki faaliyetlerin en fazla on saatlik kısmı dikkate alınmalı ve 5. maddedeki sıralama izlenerek önce normal öğretim, ardından ikinci öğretim hesaba katılmalıdır. Son olarak, ek ders ödemeleri 7. haftanın ders yükü sisteme işlendikten sonra yapılmalıdır.</p><p>Sorunun kalıcı çözümü, diğer üniversitelerde kullanılan ve ara sınavı akademik takvim haftasıyla ilişkilendiren sekmenin Bilgi İşlem Daire Başkanlığı nezdinde girişimle üniversitenin UBYS Sınav Programları modülüne de eklenmesidir.</p>`,"Dilekçe, Esaslar md. 2/b-4, 3/a, 3/b ve 5"]};
+const HUK=[["2914 sayılı Kanun md. 11","Ek ders ücretinin kanuni dayanağıdır, ödemeyi dersin programda yer alması ile fiilen yapılması şartına bağlar ve son fıkrasıyla fazla ödemeyi yasaklar."],["Esaslar md. 1/a","Haftalık ders yükü öğretim üyelerinde 10, öğretim görevlilerinde 12 saattir ve ek ders programda yer alıp fiilen yapılan faaliyet için ödenir."],["Esaslar md. 1/c","Yardımcılar ile bölüm başkanlarının yükü normal yükün yarısıdır, rektör, dekan ve müdürlerde yük aranmaz."],["Esaslar md. 2, giriş","Ders yükü denklikleri yalnızca bilfiil ve bizzat yapılan faaliyete uygulanır."],["Esaslar md. 2/b-2, 2/b-3","Bitirme ödevi ve projesi haftada 2 saat, tez ve dönem projesi danışmanlığı öğrenci başına 1 saat ve en çok 10 saattir."],["Esaslar md. 2/b-4","Ara sınav yükü öğrenci sayısına göre 1 ile 5 saattir, sınavın yapıldığı haftanın ders yüküne aynen eklenir ve ders başına haftada 5 saati aşamaz."],["Esaslar md. 3/a","Teorik dersler dışındaki faaliyetlerin haftalık en çok 10 saati dikkate alınır, normal öğretimde en çok 20 saat ek ders ödenir."],["Esaslar md. 3/b","Ara sınav ek dersi yalnızca sınavın yapıldığı hafta için ödenir, bir dersin en çok dört ara sınavı hesaba girer."],["Esaslar md. 3/g","Yapılamayan ders ancak telafi edildiği haftada ve fazla ödemeye yol açmadan ödenir."],["Esaslar md. 3/h","Tez danışmanlığı ve ara sınav faaliyetleri için zamlı ücret ödenmez."],["Esaslar md. 5","Yük tamamlamada ve ek ders hesabında önce normal öğretimdeki, ardından ikinci öğretimdeki dersler ve faaliyetler dikkate alınır."],["5018 sayılı Kanun","Mevzuata aykırı ödemelerde kamu zararı ve ödeme belgelerini düzenleyen ve onaylayan görevlilerin sorumluluğu."]];
+const note=document.getElementById("note");
+const btns=document.querySelectorAll(".n");
+function show(id){
+const d=N[id];
+note.className="note "+d[0];
+note.innerHTML=`<span class="tag">${d[1]}</span><h2>${d[2]}</h2>${d[3]}<p class="ref"><b>Dayanak</b> ${d[4]}</p>`;
+for(const b of btns){b.setAttribute("aria-pressed",b.dataset.id===id)}
+if(window.innerWidth<=900&&id!=="q")note.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+for(const b of btns)b.addEventListener("click",()=>show(b.dataset.id));
+document.getElementById("huk").innerHTML=HUK.map(h=>`<tr><td><b>${h[0]}</b></td><td>${h[1]}</td></tr>`).join("");
+show("q");
+}
+</script>
+</body>
+</html>
